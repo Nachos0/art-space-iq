@@ -24,16 +24,16 @@ export default function LanguageSwitcher({ onChange }: LanguageSwitcherProps) {
       setLanguage("ar")
       localStorage.setItem("language", "ar")
     }
-    // Always maintain RTL direction for Arabic layout
-    document.documentElement.dir = "rtl"
+    document.documentElement.dir = storedLang === "en" ? "ltr" : "rtl"
+    document.documentElement.lang = storedLang === "en" ? "en" : "ar"
   }, [])
 
   const handleLanguageChange = (lang: Language) => {
     setLanguage(lang)
     localStorage.setItem("language", lang)
 
-    // Always maintain RTL direction for Arabic layout
-    document.documentElement.dir = "rtl"
+    document.documentElement.dir = lang === "en" ? "ltr" : "rtl"
+    document.documentElement.lang = lang
     
     if (onChange) {
       onChange(lang)
@@ -48,7 +48,7 @@ export default function LanguageSwitcher({ onChange }: LanguageSwitcherProps) {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" className="text-[#3d4f39] hover:text-[#3d4f39]/80">
           <Globe className="h-5 w-5" />
-          <span className="sr-only">تبديل اللغة</span>
+          <span className="sr-only">{language === "en" ? "Change language" : "تبديل اللغة"}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

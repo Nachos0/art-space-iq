@@ -60,8 +60,8 @@ export default function Home() {
       setLanguage("ar")
       localStorage.setItem("language", "ar")
     }
-    // Always maintain RTL direction for Arabic layout
-    document.documentElement.dir = "rtl"
+    document.documentElement.dir = storedLang === "en" ? "ltr" : "rtl"
+    document.documentElement.lang = storedLang === "en" ? "en" : "ar"
   }, [])
 
   const handleSubmitComment = (e: React.FormEvent<HTMLFormElement>) => {

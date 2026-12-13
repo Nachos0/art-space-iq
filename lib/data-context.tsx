@@ -320,10 +320,8 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
   // Function to remove an event
   const removeEvent = async (id: string) => {
     try {
-      const success = await deleteEvent(id)
-      if (success) {
-        setEvents(prev => prev.filter(event => event.id !== id))
-      }
+      await deleteEvent(id)
+      setEvents(prev => prev.filter(event => event.id !== id))
     } catch (error) {
       console.error('Error removing event:', error)
     }
@@ -360,10 +358,8 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
   // Function to remove an artwork
   const removeArtwork = async (id: string) => {
     try {
-      const success = await deleteArtwork(id)
-      if (success) {
-        setArtworks(prev => prev.filter(artwork => artwork.id !== id))
-      }
+      await deleteArtwork(id)
+      setArtworks(prev => prev.filter(artwork => artwork.id !== id))
     } catch (error) {
       console.error('Error removing artwork:', error)
     }
@@ -375,7 +371,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
       const artwork = artworks.find(a => a.id === id)
       if (!artwork) return
       
-      const updatedArtwork = await updateArtwork({...artwork, featured})
+      const updatedArtwork = await updateArtwork(id, { featured })
       if (updatedArtwork) {
         setArtworks(prev => 
           prev.map(artwork => 
@@ -419,10 +415,8 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
   // Function to remove a cafe item
   const removeCafeItem = async (id: string) => {
     try {
-      const success = await deleteCafeItem(id)
-      if (success) {
-        setCafeItems(prev => prev.filter(item => item.id !== id))
-      }
+      await deleteCafeItem(id)
+      setCafeItems(prev => prev.filter(item => item.id !== id))
     } catch (error) {
       console.error('Error removing cafe item:', error)
     }
@@ -437,7 +431,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
         // Also update in localStorage as a backup
         localStorage.setItem('site_opening_hours', JSON.stringify(hours))
       }
-      return success
+      return Boolean(success)
     } catch (error) {
       console.error('Error updating opening hours:', error)
       // Update in localStorage anyway

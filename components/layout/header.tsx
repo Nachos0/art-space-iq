@@ -22,15 +22,15 @@ export default function Header() {
       setLanguage("ar")
       localStorage.setItem("language", "ar")
     }
-    // Always use RTL direction regardless of language
-    document.documentElement.dir = "rtl"
+    document.documentElement.dir = storedLang === "en" ? "ltr" : "rtl"
+    document.documentElement.lang = storedLang === "en" ? "en" : "ar"
   }, [])
 
   const handleLanguageChange = (lang: Language) => {
     setLanguage(lang)
     localStorage.setItem("language", lang)
-    // Always keep RTL direction for Arabic layout
-    document.documentElement.dir = "rtl"
+    document.documentElement.dir = lang === "en" ? "ltr" : "rtl"
+    document.documentElement.lang = lang
     // Reload the page to apply changes fully
     window.location.reload()
   }
